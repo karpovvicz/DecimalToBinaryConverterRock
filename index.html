@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>🎸 ROCKSTAR BINARY CONVERTER 🎸</title>
+    <link rel="stylesheet" href="styles.css" />
+    <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700;900&family=Creepster&display=swap" rel="stylesheet">
+  </head>
+  <body>
+    <!-- Lightning Background -->
+    <div class="lightning-bg"></div>
+    
+    <!-- Particle Container -->
+    <div id="particles"></div>
+    
+    <!-- Audio Elements -->
+    <audio id="guitar-riff" preload="auto">
+      <source src="data:audio/wav;base64,UklGRnoGAABXQVZFZm10IBAAAAABAAEAQB8AAEAfAAABAAgAZGF0YQoGAACBhYqFbF1fdJivrJBhNjVgodDbq2EcBj+a2/LDciUFLIHO8tiJNwgZaLvt559NEAxQp+PwtmMcBjiR1/LMeSwFJHfH8N2QQAoUXrTp66hVFApGn+DyvmwhBSuBzvLZiTYIG2m98OScTgwOUarm7blmGgU7k9n1unEiBC13yO/eizEIHWq+8+OWT" type="audio/wav">
+    </audio>
+    <audio id="power-chord" preload="auto">
+      <source src="data:audio/wav;base64,UklGRnoGAABXQVZFZm10IBAAAAABAAEAQB8AAEAfAAABAAgAZGF0YQoGAACBhYqFbF1fdJivrJBhNjVgodDbq2EcBj+a2/LDciUFLIHO8tiJNwgZaLvt559NEAxQp+PwtmMcBjiR1/LMeSwFJHfH8N2QQAoUXrTp66hVFApGn+DyvmwhBSuBzvLZiTYIG2m98OScTgwOUarm7blmGgU7k9n1unEiBC13yO/eizEIHWq+8+OWT" type="audio/wav">
+    </audio>
+    <audio id="drum-roll" preload="auto">
+      <source src="data:audio/wav;base64,UklGRnoGAABXQVZFZm10IBAAAAABAAEAQB8AAEAfAAABAAgAZGF0YQoGAACBhYqFbF1fdJivrJBhNjVgodDbq2EcBj+a2/LDciUFLIHO8tiJNwgZaLvt559NEAxQp+PwtmMcBjiR1/LMeSwFJHfH8N2QQAoUXrTp66hVFApGn+DyvmwhBSuBzvLZiTYIG2m98OScTgwOUarm7blmGgU7k9n1unEiBC13yO/eizEIHWq+8+OWT" type="audio/wav">
+    </audio>
+    <audio id="victory-solo" preload="auto">
+      <source src="data:audio/wav;base64,UklGRnoGAABXQVZFZm10IBAAAAABAAEAQB8AAEAfAAABAAgAZGF0YQoGAACBhYqFbF1fdJivrJBhNjVgodDbq2EcBj+a2/LDciUFLIHO8tiJNwgZaLvt559NEAxQp+PwtmMcBjiR1/LMeSwFJHfH8N2QQAoUXrTp66hVFApGn+DyvmwhBSuBzvLZiTYIG2m98OScTgwOUarm7blmGgU7k9n1unEiBC13yO/eizEIHWq+8+OWT" type="audio/wav">
+    </audio>
+
+    <!-- Main Content -->
+    <div class="rock-container">
+      <h1 class="main-title">
+        <span class="title-glow">🎸</span>
+        <span class="title-text">ROCKSTAR</span>
+        <span class="title-glow">🎸</span>
+        <br>
+        <span class="subtitle">BINARY CONVERTER</span>
+      </h1>
+
+      <!-- Rock Quote Display -->
+      <div id="rock-quote" class="rock-quote"></div>
+
+      <section class="input-container">
+        <label for="number-input" class="amp-label">🎚️ ENTER YOUR DECIMAL NUMBER:</label>
+        <div class="amp-dial-container">
+          <input
+            value=""
+            type="number"
+            name="decimal number input"
+            id="number-input"
+            class="number-input amp-dial"
+            placeholder="0"
+          />
+          <div class="dial-glow"></div>
+        </div>
+        
+        <button class="convert-btn rock-btn" id="convert-btn">
+          <span class="btn-text">🔥 UNLEASH THE BINARY! 🔥</span>
+          <div class="btn-glow"></div>
+        </button>
+      </section>
+
+      <section class="output-container">
+        <div class="result-stage">
+          <output id="result" for="number-input" class="binary-display"></output>
+          <div class="stage-lights"></div>
+        </div>
+        
+        <h2 class="call-stack-title">🎵 CALL STACK SOLO 🎵</h2>
+        <div id="animation-container" class="animation-container"></div>
+      </section>
+
+      <!-- Mosh Pit Mode Toggle -->
+      <div class="mosh-pit-toggle">
+        <button id="mosh-pit-btn" class="mosh-pit-btn">
+          <span class="mosh-text">🤘 MOSH PIT MODE 🤘</span>
+        </button>
+      </div>
+    </div>
+
+    <script src="script.js"></script>
+  </body>
+</html>

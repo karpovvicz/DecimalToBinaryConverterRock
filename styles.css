@@ -1,0 +1,484 @@
+*,
+*::before,
+*::after {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+:root {
+    --neon-blue: #00ffff;
+    --hot-pink: #ff00ff;
+    --acid-green: #00ff00;
+    --electric-purple: #8a2be2;
+    --dark-metal: #0a0a0a;
+    --stage-black: #1a1a1a;
+    --amp-orange: #ff6600;
+    --guitar-gold: #ffd700;
+    --lightning-white: #ffffff;
+    --smoke-gray: #333333;
+}
+
+@keyframes lightning {
+    0%, 90%, 100% { opacity: 0; }
+    10%, 80% { opacity: 1; }
+}
+
+@keyframes pulse {
+    0%, 100% { transform: scale(1); }
+    50% { transform: scale(1.05); }
+}
+
+@keyframes glow {
+    0%, 100% { text-shadow: 0 0 5px currentColor, 0 0 10px currentColor, 0 0 15px currentColor; }
+    50% { text-shadow: 0 0 10px currentColor, 0 0 20px currentColor, 0 0 30px currentColor; }
+}
+
+@keyframes shake {
+    0%, 100% { transform: translateX(0); }
+    25% { transform: translateX(-5px); }
+    75% { transform: translateX(5px); }
+}
+
+@keyframes headbang {
+    0%, 100% { transform: rotate(0deg); }
+    25% { transform: rotate(-5deg); }
+    75% { transform: rotate(5deg); }
+}
+
+@keyframes stage-lights {
+    0% { background-position: 0% 50%; }
+    50% { background-position: 100% 50%; }
+    100% { background-position: 0% 50%; }
+}
+
+@keyframes particle-float {
+    0% { transform: translateY(100vh) rotate(0deg); opacity: 1; }
+    100% { transform: translateY(-100px) rotate(360deg); opacity: 0; }
+}
+
+@keyframes amp-dial-rotate {
+    0% { transform: rotate(0deg); }
+    100% { transform: rotate(360deg); }
+}
+
+@keyframes mosh-pit-shake {
+    0%, 100% { transform: translate(0, 0) rotate(0deg); }
+    10% { transform: translate(-2px, -2px) rotate(-1deg); }
+    20% { transform: translate(2px, -2px) rotate(1deg); }
+    30% { transform: translate(-2px, 2px) rotate(-1deg); }
+    40% { transform: translate(2px, 2px) rotate(1deg); }
+    50% { transform: translate(-2px, -2px) rotate(-1deg); }
+    60% { transform: translate(2px, -2px) rotate(1deg); }
+    70% { transform: translate(-2px, 2px) rotate(-1deg); }
+    80% { transform: translate(2px, 2px) rotate(1deg); }
+    90% { transform: translate(-2px, -2px) rotate(-1deg); }
+}
+
+body {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    font-family: 'Orbitron', monospace;
+    font-size: 1.125rem;
+    color: var(--lightning-white);
+    background: linear-gradient(135deg, var(--dark-metal) 0%, var(--stage-black) 50%, var(--smoke-gray) 100%);
+    padding: 0;
+    min-height: 100vh;
+    overflow-x: hidden;
+    position: relative;
+}
+
+/* Lightning Background */
+.lightning-bg {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: 
+        radial-gradient(circle at 20% 80%, var(--neon-blue) 0%, transparent 50%),
+        radial-gradient(circle at 80% 20%, var(--hot-pink) 0%, transparent 50%),
+        radial-gradient(circle at 40% 40%, var(--acid-green) 0%, transparent 50%);
+    opacity: 0.1;
+    z-index: -2;
+    animation: lightning 8s infinite;
+}
+
+/* Particle Container */
+#particles {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+    z-index: -1;
+}
+
+.particle {
+    position: absolute;
+    width: 4px;
+    height: 4px;
+    background: var(--neon-blue);
+    border-radius: 50%;
+    animation: particle-float 3s linear infinite;
+}
+
+.rock-container {
+    width: 100%;
+    max-width: 800px;
+    padding: 20px;
+    z-index: 1;
+}
+
+/* Main Title */
+.main-title {
+    font-size: 3rem;
+    text-align: center;
+    margin: 20px 0;
+    font-weight: 900;
+    text-transform: uppercase;
+    letter-spacing: 3px;
+}
+
+.title-glow {
+    color: var(--neon-blue);
+    animation: glow 2s ease-in-out infinite alternate;
+    font-size: 2.5rem;
+}
+
+.title-text {
+    background: linear-gradient(45deg, var(--hot-pink), var(--acid-green), var(--electric-purple));
+    background-size: 200% 200%;
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+    animation: stage-lights 3s ease infinite;
+    text-shadow: 0 0 20px var(--hot-pink);
+}
+
+.subtitle {
+    color: var(--guitar-gold);
+    font-size: 1.5rem;
+    animation: pulse 2s ease-in-out infinite;
+    text-shadow: 0 0 15px var(--guitar-gold);
+}
+
+/* Rock Quote */
+.rock-quote {
+    text-align: center;
+    font-family: 'Creepster', cursive;
+    font-size: 1.2rem;
+    color: var(--amp-orange);
+    margin: 20px 0;
+    min-height: 30px;
+    animation: glow 3s ease-in-out infinite alternate;
+}
+
+/* Input Container */
+.input-container {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+    justify-content: center;
+    align-items: center;
+    width: clamp(320px, 80vw, 600px);
+    margin: 30px auto;
+    padding: 30px;
+    background: rgba(0, 0, 0, 0.8);
+    border: 3px solid var(--neon-blue);
+    border-radius: 15px;
+    box-shadow: 0 0 30px var(--neon-blue), inset 0 0 30px rgba(0, 255, 255, 0.1);
+}
+
+.amp-label {
+    font-size: 1.3rem;
+    font-weight: 700;
+    color: var(--hot-pink);
+    text-shadow: 0 0 10px var(--hot-pink);
+    animation: pulse 2s ease-in-out infinite;
+}
+
+/* Amp Dial Input */
+.amp-dial-container {
+    position: relative;
+    width: 100%;
+}
+
+.amp-dial {
+    font-size: 1.5rem;
+    padding: 20px;
+    width: 100%;
+    background: linear-gradient(145deg, var(--dark-metal), var(--smoke-gray));
+    border: 4px solid var(--guitar-gold);
+    border-radius: 50px;
+    color: var(--lightning-white);
+    text-align: center;
+    font-weight: 700;
+    box-shadow: 
+        0 0 20px var(--guitar-gold),
+        inset 0 0 20px rgba(255, 215, 0, 0.2);
+    transition: all 0.3s ease;
+}
+
+.amp-dial:focus {
+    outline: none;
+    border-color: var(--neon-blue);
+    box-shadow: 
+        0 0 30px var(--neon-blue),
+        inset 0 0 30px rgba(0, 255, 255, 0.3);
+    transform: scale(1.05);
+}
+
+.dial-glow {
+    position: absolute;
+    top: -10px;
+    left: -10px;
+    right: -10px;
+    bottom: -10px;
+    border-radius: 60px;
+    background: linear-gradient(45deg, var(--neon-blue), var(--hot-pink), var(--acid-green));
+    background-size: 200% 200%;
+    animation: stage-lights 2s ease infinite;
+    z-index: -1;
+    opacity: 0.3;
+}
+
+/* Convert Button */
+.rock-btn {
+    position: relative;
+    font-size: 1.3rem;
+    font-family: 'Orbitron', monospace;
+    font-weight: 900;
+    background: linear-gradient(45deg, var(--amp-orange), var(--hot-pink));
+    width: 100%;
+    height: 80px;
+    padding: 0 20px;
+    border: none;
+    border-radius: 40px;
+    cursor: pointer;
+    text-transform: uppercase;
+    letter-spacing: 2px;
+    overflow: hidden;
+    transition: all 0.3s ease;
+    box-shadow: 
+        0 0 30px var(--amp-orange),
+        inset 0 0 30px rgba(255, 102, 0, 0.3);
+}
+
+.rock-btn:hover {
+    transform: scale(1.05);
+    box-shadow: 
+        0 0 50px var(--hot-pink),
+        inset 0 0 50px rgba(255, 0, 255, 0.4);
+}
+
+.rock-btn:active {
+    transform: scale(0.95);
+    animation: shake 0.1s ease-in-out;
+}
+
+.btn-text {
+    position: relative;
+    z-index: 2;
+    color: var(--lightning-white);
+    text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.8);
+}
+
+.btn-glow {
+    position: absolute;
+    top: 0;
+    left: -100%;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.4), transparent);
+    transition: left 0.5s ease;
+}
+
+.rock-btn:hover .btn-glow {
+    left: 100%;
+}
+
+/* Output Container */
+.output-container {
+    margin: 30px auto;
+    width: clamp(320px, 80vw, 600px);
+}
+
+/* Result Stage */
+.result-stage {
+    position: relative;
+    margin-bottom: 30px;
+    padding: 20px;
+    background: linear-gradient(145deg, var(--stage-black), var(--dark-metal));
+    border: 4px solid var(--electric-purple);
+    border-radius: 15px;
+    box-shadow: 
+        0 0 30px var(--electric-purple),
+        inset 0 0 30px rgba(138, 43, 226, 0.2);
+    overflow: hidden;
+}
+
+.binary-display {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 2.5rem;
+    font-weight: 900;
+    text-align: center;
+    min-height: 100px;
+    color: var(--acid-green);
+    text-shadow: 0 0 20px var(--acid-green);
+    font-family: 'Orbitron', monospace;
+    letter-spacing: 3px;
+    animation: pulse 2s ease-in-out infinite;
+}
+
+.stage-lights {
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background: linear-gradient(45deg, 
+        transparent 0%, 
+        rgba(0, 255, 0, 0.1) 25%, 
+        transparent 50%, 
+        rgba(255, 0, 255, 0.1) 75%, 
+        transparent 100%);
+    background-size: 200% 200%;
+    animation: stage-lights 3s ease infinite;
+    pointer-events: none;
+}
+
+/* Call Stack Title */
+.call-stack-title {
+    font-size: 1.8rem;
+    text-align: center;
+    margin: 30px 0 20px;
+    color: var(--guitar-gold);
+    text-shadow: 0 0 15px var(--guitar-gold);
+    animation: pulse 2s ease-in-out infinite;
+}
+
+/* Animation Container */
+.animation-container {
+    display: flex;
+    flex-direction: column-reverse;
+    justify-content: end;
+    gap: 15px;
+    margin-block-end: 20px;
+    min-height: 40vh;
+    border: 3px dashed var(--neon-blue);
+    border-radius: 15px;
+    padding: 20px;
+    background: rgba(0, 0, 0, 0.6);
+    box-shadow: 0 0 20px var(--neon-blue);
+}
+
+.animation-frame {
+    font-family: 'Orbitron', monospace;
+    padding: 20px 15px;
+    border: 4px solid var(--hot-pink);
+    border-radius: 10px;
+    font-size: 1.1rem;
+    text-align: center;
+    background: linear-gradient(145deg, var(--dark-metal), var(--smoke-gray));
+    color: var(--lightning-white);
+    box-shadow: 0 0 15px var(--hot-pink);
+    animation: headbang 0.5s ease-in-out;
+    transition: all 0.3s ease;
+}
+
+.animation-frame:hover {
+    transform: scale(1.05);
+    box-shadow: 0 0 25px var(--hot-pink);
+}
+
+/* Mosh Pit Toggle */
+.mosh-pit-toggle {
+    text-align: center;
+    margin: 30px 0;
+}
+
+.mosh-pit-btn {
+    font-family: 'Orbitron', monospace;
+    font-size: 1.2rem;
+    font-weight: 700;
+    background: linear-gradient(45deg, var(--electric-purple), var(--hot-pink));
+    border: none;
+    border-radius: 25px;
+    padding: 15px 30px;
+    cursor: pointer;
+    color: var(--lightning-white);
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    box-shadow: 0 0 20px var(--electric-purple);
+    transition: all 0.3s ease;
+}
+
+.mosh-pit-btn:hover {
+    transform: scale(1.1);
+    box-shadow: 0 0 30px var(--hot-pink);
+}
+
+.mosh-pit-btn.active {
+    background: linear-gradient(45deg, var(--acid-green), var(--neon-blue));
+    box-shadow: 0 0 30px var(--acid-green);
+    animation: mosh-pit-shake 0.5s ease-in-out infinite;
+}
+
+/* Binary Digit Animation */
+.binary-digit {
+    display: inline-block;
+    animation: headbang 0.3s ease-in-out;
+    color: var(--acid-green);
+    text-shadow: 0 0 10px var(--acid-green);
+}
+
+/* Responsive Design */
+@media screen and (min-width: 36em) {
+    body {
+        font-size: 1rem;
+    }
+
+    .input-container {
+        flex-direction: row;
+        width: unset;
+        max-width: 800px;
+    }
+
+    .amp-dial {
+        width: 300px;
+    }
+
+    .rock-btn {
+        width: 300px;
+    }
+}
+
+/* Mosh Pit Mode Styles */
+body.mosh-pit-mode {
+    animation: mosh-pit-shake 0.1s ease-in-out infinite;
+}
+
+body.mosh-pit-mode .rock-container {
+    animation: mosh-pit-shake 0.2s ease-in-out infinite;
+}
+
+/* Screen Shake Effect */
+.screen-shake {
+    animation: shake 0.5s ease-in-out;
+}
+
+/* Explosion Effect */
+.explosion {
+    position: absolute;
+    width: 20px;
+    height: 20px;
+    background: radial-gradient(circle, var(--hot-pink), var(--neon-blue), var(--acid-green));
+    border-radius: 50%;
+    animation: particle-float 1s ease-out forwards;
+    pointer-events: none;
+}
